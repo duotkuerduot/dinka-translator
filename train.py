@@ -29,7 +29,7 @@ def encode(batch):
     return out
 
 
-@torch.inference_mode()
+@torch.no_grad()
 def score(name, split):
     model.to("cuda").eval()
     rows = data[split][:]
