@@ -62,8 +62,11 @@ dev = data["dev"].map(encode, batched=True, remove_columns=cols)
 args = Seq2SeqTrainingArguments(
     output_dir="out",
     max_steps=20000,  # try 200 first to catch bugs
-    per_device_train_batch_size=16,
-    per_device_eval_batch_size=32,
+    per_device_train_batch_size=8,
+    gradient_accumulation_steps=2,  # still 16 examples per step
+    gradient_checkpointing=True,
+    per_device_eval_batch_size=8,
+    prediction_loss_only=True,  # don't keep huge logits during evaluation
     learning_rate=3e-5,
     warmup_steps=1000,
     fp16=True,
@@ -86,6 +89,7 @@ trainer = Seq2SeqTrainer(
     processing_class=tok,
     data_collator=DataCollatorForSeq2Seq(tok, model=model),
 )
+torch.cuda.empty_cache()
 trainer.train(resume_from_checkpoint=ckpt)
 trainer.push_to_hub()
 score("FINE-TUNED", "test")
