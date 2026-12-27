@@ -25,12 +25,12 @@ if "translation" in raw.column_names:  # nested {"translation": {...}} layout
     raw = raw.map(lambda r: r["translation"], remove_columns=["translation"])
 print("Columns:", raw.column_names)
 print("First row:", raw[0])
-EN = find(raw.column_names, {"english", "en", "eng", "eng_latn"})
+ENG = find(raw.column_names, {"english", "en", "eng"})
 DIN = find(raw.column_names, {"dinka", "din", "dik", "dik_latn", "din_latn"})
 
 seen_en, seen_din, rows = set(), set(), []
 for r in raw:
-    en, din = clean(r[EN]), clean(r[DIN])
+    en, din = clean(r[ENG]), clean(r[DIN])
     if not en or not din or en.lower() in seen_en or din.lower() in seen_din:
         continue
     seen_en.add(en.lower())
