@@ -78,7 +78,7 @@ args = Seq2SeqTrainingArguments(
     report_to="none",
     push_to_hub=True,
     hub_model_id=OUT,
-    hub_private_repo=True,
+    hub_private_repo=False,
     hub_strategy="checkpoint",
 )
 trainer = Seq2SeqTrainer(
